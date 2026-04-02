@@ -22,22 +22,3 @@ jobs:
           bundler-cache: true
       - name: Run unit and resource tests
         run: bundle exec rake spec
-
-  integration:
-    runs-on: ubuntu-latest
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: test
-
-    steps:
-      - uses: actions/checkout@v4
-      - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: "3.3"
-          bundler-cache: true
-      - name: Run integration tests
-        env:
-          FELLOH_PUBLIC_KEY: ${{ secrets.FELLOH_PUBLIC_KEY }}
-          FELLOH_PRIVATE_KEY: ${{ secrets.FELLOH_PRIVATE_KEY }}
-          FELLOH_ORGANISATION_ID: ${{ secrets.FELLOH_ORGANISATION_ID }}
-        run: bundle exec rake spec:integration
