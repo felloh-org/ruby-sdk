@@ -8,7 +8,7 @@ RSpec.describe "Disbursements", :integration do
 
   it "lists disbursements" do
     begin
-      response = client.disbursements.list(organisation: ORGANISATION_ID, take: 5)
+      response = client.disbursements.list(organisation: organisation_id, take: 5)
       expect(response.data).to be_an(Array)
     rescue Felloh::ServerError
       skip "Sandbox returned 500 for disbursements list"
@@ -17,7 +17,7 @@ RSpec.describe "Disbursements", :integration do
 
   it "fetches a disbursement if any exist" do
     begin
-      listed = client.disbursements.list(organisation: ORGANISATION_ID, take: 1)
+      listed = client.disbursements.list(organisation: organisation_id, take: 1)
       if listed.data.length > 0
         d = client.disbursements.get(listed.data[0]["id"])
         expect(d.data["id"]).to eq(listed.data[0]["id"])

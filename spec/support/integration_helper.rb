@@ -10,29 +10,43 @@ Dotenv.load(File.expand_path("../../../.env", __FILE__))
 node_env = File.expand_path("../../../../node-sdk/.env", __FILE__)
 Dotenv.load(node_env) if File.exist?(node_env)
 
-SANDBOX_BASE_URL = "https://sandbox.felloh.com"
+SANDBOX_BASE_URL = "https://sandbox.felloh.com" unless defined?(SANDBOX_BASE_URL)
 
-def required_env(name)
-  value = ENV[name]
-  raise "Missing required environment variable: #{name}. " \
-        "Set it in a .env file or export it before running integration tests." unless value && !value.empty?
-  value
+module IntegrationConfig
+  def self.required_env(name)
+    value = ENV[name]
+    raise "Missing required environment variable: #{name}. " \
+          "Set it in a .env file or export it before running integration tests." unless value && !value.empty?
+    value
+  end
+
+  def self.public_key
+    @public_key ||= required_env("FELLOH_PUBLIC_KEY")
+  end
+
+  def self.private_key
+    @private_key ||= required_env("FELLOH_PRIVATE_KEY")
+  end
+
+  def self.organisation_id
+    @organisation_id ||= required_env("FELLOH_ORGANISATION_ID")
+  end
 end
-
-PUBLIC_KEY = required_env("FELLOH_PUBLIC_KEY")
-PRIVATE_KEY = required_env("FELLOH_PRIVATE_KEY")
-ORGANISATION_ID = required_env("FELLOH_ORGANISATION_ID")
 
 def create_client
   Felloh::Client.new(
-    public_key: PUBLIC_KEY,
-    private_key: PRIVATE_KEY,
+    public_key: IntegrationConfig.public_key,
+    private_key: IntegrationConfig.private_key,
     base_url: SANDBOX_BASE_URL,
     logger: ->(entry) {
       status = entry[:status_code] || "ERR"
       puts "  [felloh] #{entry[:method]} #{entry[:url]} -> #{status} (#{entry[:duration_ms]}ms)"
     }
   )
+end
+
+def organisation_id
+  IntegrationConfig.organisation_id
 end
 
 def test_ref(prefix = "SDK-TEST")

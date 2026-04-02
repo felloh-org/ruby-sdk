@@ -15,7 +15,7 @@ RSpec.describe "Booking Components", :integration do
 
   it "creates and deletes a component on a booking" do
     booking = client.bookings.create(
-      organisation: ORGANISATION_ID,
+      organisation: organisation_id,
       booking_reference: test_ref,
       customer_name: "Component Test",
       email: "component@test.com",

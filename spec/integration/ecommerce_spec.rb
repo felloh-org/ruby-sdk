@@ -7,7 +7,7 @@ RSpec.describe "Ecommerce", :integration do
   let(:client) { create_client }
   let(:booking) do
     client.bookings.create(
-      organisation: ORGANISATION_ID,
+      organisation: organisation_id,
       booking_reference: test_ref,
       customer_name: "Ecom Test",
       email: "ecom@test.com",
@@ -24,7 +24,7 @@ RSpec.describe "Ecommerce", :integration do
     created = client.ecommerce.create(
       customer_name: "Ecom Customer",
       email: "ecom-cust@test.com",
-      organisation: ORGANISATION_ID,
+      organisation: organisation_id,
       amount: 50_000,
       type: "CARD"
     )
@@ -33,7 +33,7 @@ RSpec.describe "Ecommerce", :integration do
     fetched = client.ecommerce.get(created.data["id"])
     expect(fetched.data["id"]).to eq(created.data["id"])
 
-    listed = client.ecommerce.list(organisation: ORGANISATION_ID, take: 5)
+    listed = client.ecommerce.list(organisation: organisation_id, take: 5)
     expect(listed.data).to be_an(Array)
 
     client.ecommerce.assign(created.data["id"], booking_id: booking.data["id"])

@@ -7,7 +7,7 @@ RSpec.describe "Payment Links", :integration do
   let(:client) { create_client }
   let(:booking) do
     client.bookings.create(
-      organisation: ORGANISATION_ID,
+      organisation: organisation_id,
       booking_reference: test_ref,
       customer_name: "PL Test",
       email: "pl@test.com",
@@ -24,7 +24,7 @@ RSpec.describe "Payment Links", :integration do
     created = client.payment_links.create(
       customer_name: "PL Customer",
       email: "pl-cust@test.com",
-      organisation: ORGANISATION_ID,
+      organisation: organisation_id,
       amount: 50_000,
       type: "CARD"
     )
@@ -33,7 +33,7 @@ RSpec.describe "Payment Links", :integration do
     fetched = client.payment_links.get(created.data["id"])
     expect(fetched.data["id"]).to eq(created.data["id"])
 
-    listed = client.payment_links.list(organisation: ORGANISATION_ID, take: 5)
+    listed = client.payment_links.list(organisation: organisation_id, take: 5)
     expect(listed.data).to be_an(Array)
 
     # Assign to booking

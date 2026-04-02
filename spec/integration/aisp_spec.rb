@@ -8,7 +8,7 @@ RSpec.describe "AISP", :integration do
 
   it "fetches accounts (or handles 403 for orgs without Open Banking)" do
     begin
-      response = client.aisp.accounts(ORGANISATION_ID)
+      response = client.aisp.accounts(organisation_id)
       expect(response.data).to be_an(Array)
     rescue Felloh::ForbiddenError
       # Expected for organisations without Open Banking
@@ -17,7 +17,7 @@ RSpec.describe "AISP", :integration do
 
   it "fetches statistics (or handles 403)" do
     begin
-      response = client.aisp.statistics(ORGANISATION_ID)
+      response = client.aisp.statistics(organisation_id)
       expect(response.data).to be_a(Hash)
     rescue Felloh::ForbiddenError
       # Expected
@@ -26,7 +26,7 @@ RSpec.describe "AISP", :integration do
 
   it "fetches transactions (or handles 403)" do
     begin
-      response = client.aisp.transactions(organisation: ORGANISATION_ID, take: 5)
+      response = client.aisp.transactions(organisation: organisation_id, take: 5)
       expect(response.data).to be_an(Array)
     rescue Felloh::ForbiddenError
       # Expected

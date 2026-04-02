@@ -9,7 +9,7 @@ RSpec.describe "Customers", :integration do
   it "creates and lists customers" do
     begin
       created = client.customers.create(
-        organisation: ORGANISATION_ID,
+        organisation: organisation_id,
         customer_name: "Ruby Test Customer",
         email: "ruby-#{SecureRandom.hex(4)}@test.com",
         address_1: "123 Test Street",
@@ -22,12 +22,12 @@ RSpec.describe "Customers", :integration do
       skip "Sandbox returned 500 for customer create"
     end
 
-    listed = client.customers.list(organisation: ORGANISATION_ID, take: 5)
+    listed = client.customers.list(organisation: organisation_id, take: 5)
     expect(listed.data).to be_an(Array)
   end
 
   it "auto-paginates with list_all" do
-    all = client.customers.list_all(organisation: ORGANISATION_ID).first(3)
+    all = client.customers.list_all(organisation: organisation_id).first(3)
     expect(all).to be_an(Array)
   end
 end

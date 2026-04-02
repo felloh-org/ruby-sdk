@@ -16,7 +16,7 @@ RSpec.describe "Bookings", :integration do
   it "creates, gets, lists, updates, and deletes a booking" do
     ref = test_ref
     created = client.bookings.create(
-      organisation: ORGANISATION_ID,
+      organisation: organisation_id,
       booking_reference: ref,
       customer_name: "Ruby SDK Test",
       email: "ruby-sdk@test.com",
@@ -33,7 +33,7 @@ RSpec.describe "Bookings", :integration do
     expect(fetched.data["id"]).to eq(created.data["id"])
 
     # List
-    listed = client.bookings.list(organisation: ORGANISATION_ID, take: 5)
+    listed = client.bookings.list(organisation: organisation_id, take: 5)
     expect(listed.data).to be_an(Array)
     expect(listed.meta["count"]).to be_a(Integer)
 
@@ -54,7 +54,7 @@ RSpec.describe "Bookings", :integration do
   end
 
   it "auto-paginates with list_all" do
-    all = client.bookings.list_all(organisation: ORGANISATION_ID).first(3)
+    all = client.bookings.list_all(organisation: organisation_id).first(3)
     expect(all).to be_an(Array)
   end
 end

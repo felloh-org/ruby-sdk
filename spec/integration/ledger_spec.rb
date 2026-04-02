@@ -8,7 +8,7 @@ RSpec.describe "Ledger", :integration do
 
   it "lists ledger entries (or raises ForbiddenError for non-managed-trust)" do
     begin
-      response = client.ledger.list(organisation: ORGANISATION_ID, take: 5)
+      response = client.ledger.list(organisation: organisation_id, take: 5)
       expect(response.data).to be_an(Array)
     rescue Felloh::ForbiddenError
       # Expected for non-managed-trust organisations

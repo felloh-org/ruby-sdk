@@ -7,7 +7,7 @@ RSpec.describe "Beneficiaries", :integration do
   let(:client) { create_client }
 
   it "lists beneficiaries" do
-    response = client.beneficiaries.list(organisation: ORGANISATION_ID, take: 5)
+    response = client.beneficiaries.list(organisation: organisation_id, take: 5)
     expect(response.data).to be_an(Array)
   end
 end

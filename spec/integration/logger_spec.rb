@@ -7,8 +7,8 @@ RSpec.describe "Logger", :integration do
   it "receives real request details" do
     entries = []
     client = Felloh::Client.new(
-      public_key: PUBLIC_KEY,
-      private_key: PRIVATE_KEY,
+      public_key: IntegrationConfig.public_key,
+      private_key: IntegrationConfig.private_key,
       base_url: SANDBOX_BASE_URL,
       logger: ->(entry) { entries << entry }
     )

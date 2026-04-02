@@ -9,7 +9,7 @@ RSpec.describe "Suppliers", :integration do
   it "creates and lists suppliers" do
     begin
       created = client.suppliers.create(
-        organisation: ORGANISATION_ID,
+        organisation: organisation_id,
         name: "Ruby SDK Test Supplier #{SecureRandom.hex(4)}"
       )
       expect(created.data["id"]).to be_a(String)
@@ -17,12 +17,12 @@ RSpec.describe "Suppliers", :integration do
       skip "Sandbox returned 500 for supplier create"
     end
 
-    listed = client.suppliers.list(organisation: ORGANISATION_ID, take: 5)
+    listed = client.suppliers.list(organisation: organisation_id, take: 5)
     expect(listed.data).to be_an(Array)
   end
 
   it "lists suppliers with keyword search" do
-    listed = client.suppliers.list(organisation: ORGANISATION_ID, keyword: "SDK", take: 5)
+    listed = client.suppliers.list(organisation: organisation_id, keyword: "SDK", take: 5)
     expect(listed.data).to be_an(Array)
   end
 end

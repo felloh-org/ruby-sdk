@@ -7,7 +7,7 @@ RSpec.describe "Chargebacks", :integration do
   let(:client) { create_client }
 
   it "lists chargebacks" do
-    response = client.chargebacks.list(organisation: ORGANISATION_ID, take: 5)
+    response = client.chargebacks.list(organisation: organisation_id, take: 5)
     expect(response.data).to be_an(Array)
   end
 end
